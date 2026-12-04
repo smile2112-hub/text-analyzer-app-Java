@@ -1,0 +1,23 @@
+{
+  "name": "techmiss3-text-analyzer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "test": "vitest run",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "@testing-library/react": "^16.1.0",
+    "jsdom": "^25.0.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

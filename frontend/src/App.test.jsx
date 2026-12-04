@@ -26,7 +26,7 @@ describe("Text Analyzer form", () => {
 
     await screen.findByLabelText("Text 01");
     const textboxes = screen.getAllByRole("textbox");
-    const submitButton = screen.getByRole("button", { name: /Analyze all 10/ });
+    const submitButton = screen.getByRole("button", { name: "Analyze texts" });
 
     expect(textboxes).toHaveLength(10);
     expect(submitButton.disabled).toBe(true);

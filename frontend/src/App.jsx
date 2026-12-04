@@ -127,73 +127,54 @@ function App() {
   }
 
   if (checkingSession) {
-    return <main className="screen-center"><div className="loader" /><span>Getting things ready…</span></main>;
+    return <main className="screen-center"><div className="loader" /><span>Loading…</span></main>;
   }
 
   if (!user) {
     return (
       <main className="auth-page">
-        <section className="auth-visual">
-          <div className="brand brand-light"><span className="brand-mark">t</span> text analyzer</div>
-          <div className="auth-copy">
-            <span className="eyebrow">A little more perspective</span>
-            <h1>See the story<br />inside your words.</h1>
-            <p>Bring ten pieces of writing together. Find the shared themes, tone, and ideas worth carrying forward.</p>
-            <div className="orbit-art" aria-hidden="true">
-              <span className="orbit orbit-one" /><span className="orbit orbit-two" />
-              <span className="orbit-dot dot-one" /><span className="orbit-dot dot-two" />
-              <span className="orbit-dot dot-three" /><span className="orbit-core">✳</span>
-            </div>
-          </div>
-          <p className="visual-foot">Thoughtful analysis, made simple.</p>
-        </section>
-        <section className="auth-panel">
-          <div className="auth-card">
-            <div className="brand brand-dark"><span className="brand-mark">t</span> text analyzer</div>
-            <span className="eyebrow auth-eyebrow">{authMode === "signup" ? "Start fresh" : "Welcome back"}</span>
-            <h2>{authMode === "signup" ? "Create your account" : "Sign in to continue"}</h2>
-            <p className="muted">Your writing stays private to your account.</p>
-            <form className="auth-form" onSubmit={handleAuth}>
-              <label htmlFor="email">Email address</label>
-              <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                required
-                maxLength={320}
-              />
-              <label htmlFor="password">Password</label>
-              <input
-                id="password"
-                type="password"
-                autoComplete={authMode === "signup" ? "new-password" : "current-password"}
-                placeholder="At least 8 characters"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                minLength={8}
-                maxLength={72}
-              />
-              {authError && <p className="form-error" role="alert">{authError}</p>}
-              <button className="button button-primary auth-submit" disabled={authLoading}>
-                {authLoading ? "Please wait…" : authMode === "signup" ? "Create account" : "Sign in"}
-                {!authLoading && <span aria-hidden="true">→</span>}
-              </button>
-            </form>
-            <p className="switch-auth">
-              {authMode === "signup" ? "Already have an account?" : "New to Text Analyzer?"}
-              <button type="button" onClick={() => {
-                setAuthMode(authMode === "signup" ? "login" : "signup");
-                setAuthError("");
-              }}>
-                {authMode === "signup" ? "Sign in" : "Create account"}
-              </button>
-            </p>
-          </div>
-          <span className="auth-note">Simple, secure, and yours.</span>
+        <section className="auth-card">
+          <div className="brand">Text Analyzer</div>
+          <h1>{authMode === "signup" ? "Create account" : "Sign in"}</h1>
+          <p className="muted">Sign in to submit texts and view your analyses.</p>
+          <form className="auth-form" onSubmit={handleAuth}>
+            <label htmlFor="email">Email address</label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+              maxLength={320}
+            />
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              autoComplete={authMode === "signup" ? "new-password" : "current-password"}
+              placeholder="At least 8 characters"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+              minLength={8}
+              maxLength={72}
+            />
+            {authError && <p className="form-error" role="alert">{authError}</p>}
+            <button className="button button-primary auth-submit" disabled={authLoading}>
+              {authLoading ? "Please wait…" : authMode === "signup" ? "Create account" : "Sign in"}
+            </button>
+          </form>
+          <p className="switch-auth">
+            {authMode === "signup" ? "Already have an account?" : "Don't have an account?"}
+            <button type="button" onClick={() => {
+              setAuthMode(authMode === "signup" ? "login" : "signup");
+              setAuthError("");
+            }}>
+              {authMode === "signup" ? "Sign in" : "Create account"}
+            </button>
+          </p>
         </section>
       </main>
     );
@@ -202,23 +183,21 @@ function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <a className="brand brand-dark" href="/" aria-label="Text Analyzer home">
-          <span className="brand-mark">t</span> text analyzer
+        <a className="brand" href="/" aria-label="Text Analyzer home">
+          Text Analyzer
         </a>
         <div className="topbar-right">
-          <span className="user-chip"><span className="user-avatar">{user.email.slice(0, 1).toUpperCase()}</span>{user.email}</span>
-          <button type="button" className="button button-quiet" onClick={handleLogout}>Sign out</button>
+          <span className="user-chip">{user.email}</span>
+          <button type="button" className="button button-quiet" onClick={handleLogout}>Log out</button>
         </div>
       </header>
 
       <main className="workspace">
         <section className="welcome-row">
           <div>
-            <span className="eyebrow">YOUR WRITING, IN CONTEXT</span>
-            <h1>Find the thread<br className="mobile-break" /> running through it all.</h1>
-            <p>Share ten pieces. Get one thoughtful view of what they say together.</p>
+            <h1>Analyze your texts</h1>
+            <p>Enter 10 texts. Each text must be between 150 and 250 words.</p>
           </div>
-          <div className="welcome-stat"><span className="stat-number">10</span><span>texts, one<br />clearer picture</span></div>
         </section>
 
         {pageError && <div className="notice notice-error" role="alert">{pageError}<button onClick={() => setPageError("")} aria-label="Dismiss error">×</button></div>}
@@ -227,8 +206,7 @@ function App() {
           <section className="analysis-card" aria-live="polite">
             <div className="analysis-heading">
               <div>
-                <span className="eyebrow">YOUR COMBINED ANALYSIS</span>
-                <h2>The bigger picture</h2>
+                <h2>Combined analysis</h2>
               </div>
               <span className="word-pill">{selected.analysis.wordCount} / 100 words</span>
             </div>
@@ -254,15 +232,10 @@ function App() {
         <div className="content-grid">
           <section className="form-card">
             <div className="section-heading">
-              <div className="section-icon">01</div>
-              <div>
-                <span className="eyebrow">NEW ANALYSIS</span>
-                <h2>Bring your writing together</h2>
-              </div>
+              <h2>New submission</h2>
             </div>
             <div className="form-intro">
-              <p>Add ten short texts. Each should be between 150 and 250 words.</p>
-              <div className="progress-summary"><span>{counts.filter((count) => count >= 150 && count <= 250).length}</span> / 10 ready <i /></div>
+              <p>Texts ready: {counts.filter((count) => count >= 150 && count <= 250).length} / 10</p>
             </div>
 
             <form onSubmit={handleSubmit} noValidate>
@@ -282,12 +255,12 @@ function App() {
                         id={`text-${index}`}
                         value={text}
                         onChange={(event) => updateText(index, event.target.value)}
-                        placeholder="Paste or write one piece of text here…"
+                        placeholder="Enter or paste your text here."
                         aria-describedby={`hint-${index}`}
                         maxLength={12000}
                       />
                       <p className="field-hint" id={`hint-${index}`}>
-                        {count === 0 ? "Your words, exactly as they are." :
+                        {count === 0 ? "Enter between 150 and 250 words." :
                           count < 150 ? `${150 - count} more word${150 - count === 1 ? "" : "s"} to reach the minimum.` :
                             count > 250 ? `${count - 250} word${count - 250 === 1 ? "" : "s"} over the limit.` :
                               "Looks good — this text is ready."}
@@ -297,27 +270,24 @@ function App() {
                 })}
               </div>
               <div className="submit-row">
-                <div className="total-count"><span className="total-icon">∑</span><span><strong>{totalWords.toLocaleString()}</strong> total words across 10 texts</span></div>
+                <div className="total-count"><strong>{totalWords.toLocaleString()}</strong> words in total</div>
                 <button className="button button-primary submit-button" disabled={!readyToSubmit || submitting}>
-                  {submitting ? <><span className="button-spinner" /> Reading your texts…</> : <>Analyze all 10 <span aria-hidden="true">→</span></>}
+                  {submitting ? "Analyzing…" : "Analyze texts"}
                 </button>
               </div>
-              {submitting && <p className="loading-note">This can take a few moments. Keep this page open while the analysis is running.</p>}
+              {submitting && <p className="loading-note">This may take a few seconds.</p>}
             </form>
           </section>
 
           <aside className="history-card">
             <div className="section-heading history-heading">
-              <div className="section-icon section-icon-history">↺</div>
-              <div><span className="eyebrow">YOUR LIBRARY</span><h2>Recent analyses</h2></div>
+              <h2>History</h2>
             </div>
             {loadingHistory ? (
-              <div className="history-state"><div className="loader loader-small" />Loading your history…</div>
+              <div className="history-state"><div className="loader loader-small" />Loading…</div>
             ) : history.length === 0 ? (
               <div className="history-state empty-state">
-                <div className="empty-art">✳</div>
-                <strong>Your story starts here.</strong>
-                <span>Once you analyze your first set of texts, it’ll be waiting here.</span>
+                <span>No analyses yet.</span>
               </div>
             ) : (
               <div className="history-list">
@@ -327,23 +297,19 @@ function App() {
                     key={item.id}
                     onClick={() => openSubmission(item.id)}
                   >
-                    <span className="history-number">{String(history.length - index).padStart(2, "0")}</span>
                     <span className="history-item-copy">
-                      <span>{new Date(item.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>
-                      <small>{item.analysisWordCount} word analysis</small>
+                      <span>Submission {history.length - index}</span>
+                      <small>{new Date(item.createdAt).toLocaleString()} · {item.analysisWordCount} words</small>
                     </span>
-                    <span className="history-arrow">↗</span>
                   </button>
                 ))}
               </div>
             )}
             <div className="history-foot">
-              <span className="privacy-mark">◈</span>
-              Your analyses are private to your account.
+              Your analyses are saved to your account.
             </div>
           </aside>
         </div>
-        <footer className="page-footer"><span>TEXT ANALYZER</span><span>Made for clearer thinking.</span></footer>
       </main>
     </div>
   );

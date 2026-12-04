@@ -22,7 +22,7 @@ A full-stack app that lets an authenticated user submit ten short texts, get one
 
 1. Copy `.env.example` to `.env`.
 2. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD`. Use a JDBC URL such as `jdbc:postgresql://HOST/DATABASE?sslmode=require`.
-3. Set `GEMINI_API_KEY` to a newly rotated key. Generate a JWT key in PowerShell:
+3. Set `GEMINI_API_KEY` to a newly rotated key. The default model is `gemini-3.5-flash-lite`. Generate a JWT key in PowerShell:
 
    ```powershell
    $bytes = New-Object byte[] 32
@@ -93,7 +93,7 @@ The schema and constraints are maintained in `src/main/resources/db/migration/V1
 
 1. Push this project to a Git provider account you control. Do not commit `.env` or paste credentials into source files.
 2. In Render, create a **Blueprint** from the repository. `render.yaml` configures one Docker web service. Alternatively, create a web service using the root `Dockerfile`.
-3. Add the values for `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `GEMINI_API_KEY`, and `JWT_SECRET` in the Render dashboard. Use a newly rotated Gemini key and a new random Base64 JWT secret.
+3. Add the values for `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `GEMINI_API_KEY`, and `JWT_SECRET` in the Render dashboard. Use a newly rotated Gemini key, `GEMINI_MODEL=gemini-3.5-flash-lite`, and a new random Base64 JWT secret.
 4. Keep `COOKIE_SECURE=true` in production. Render provides the `PORT` environment variable; the app uses it automatically.
 5. Wait for the service health check at `/actuator/health` to pass. The React build is packaged into the Spring Boot application and served from the same origin.
 

@@ -24,7 +24,7 @@ public class GeminiAnalysisService {
     public GeminiAnalysisService(
             RestClient geminiRestClient,
             @Value("${app.gemini.api-key:}") String apiKey,
-            @Value("${app.gemini.model:gemini-2.5-flash}") String model
+            @Value("${app.gemini.model:gemini-3.5-flash-lite}") String model
     ) {
         this.restClient = geminiRestClient;
         this.apiKey = apiKey;
@@ -44,7 +44,7 @@ public class GeminiAnalysisService {
                                 + "Use at most 100 whitespace-separated words and do not add a title."
                 ))),
                 "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
-                "generationConfig", Map.of("temperature", 0.3, "maxOutputTokens", 300)
+                "generationConfig", Map.of("maxOutputTokens", 300)
         );
 
         try {
